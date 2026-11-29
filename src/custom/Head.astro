@@ -1,0 +1,44 @@
+---
+// Rendered in <head> on every page, after the theme's own tags.
+// - Umami analytics (only when the env vars are set)
+// - hreflang tags for posts that have a translation
+import { PUBLIC_UMAMI_SRC, PUBLIC_UMAMI_WEBSITE_ID } from "astro:env/client";
+import { getPostByPath, getTranslations } from "@/utils/getTranslations";
+
+type Props = {
+  title: string;
+  description: string;
+};
+
+const current = await getPostByPath(Astro.url.pathname);
+const versions =
+  current?.data.translationKey && !current.data.draft
+    ? await getTranslations(current.data.translationKey)
+    : [];
+const hreflang = (lang: string) => (lang === "pt-br" ? "pt-BR" : "en");
+const english = versions.find(v => v.lang === "en") ?? versions[0];
+const abs = (url: string) => new URL(url, Astro.site).href;
+---
+
+{
+  versions.length > 1 && (
+    <>
+      {versions.map(v => (
+        <link rel="alternate" hreflang={hreflang(v.lang)} href={abs(v.url)} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={abs(english.url)} />
+    </>
+  )
+}
+
+{
+  PUBLIC_UMAMI_SRC && PUBLIC_UMAMI_WEBSITE_ID && (
+    <script
+      is:inline
+      defer
+      src={PUBLIC_UMAMI_SRC}
+      data-website-id={PUBLIC_UMAMI_WEBSITE_ID}
+      data-domains="blog.allanweber.dev"
+    />
+  )
+}

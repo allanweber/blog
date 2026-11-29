@@ -1,0 +1,18 @@
+---
+// Rendered right before </body> on every page.
+// Tracks clicks on affiliate/sponsored links in Umami.
+// Mark these links in Markdown with: <a href="..." rel="sponsored noopener">...</a>
+---
+
+<script is:inline>
+  // Guard: page transitions run inline scripts again.
+  if (!window.__affiliateTracking) {
+    window.__affiliateTracking = true;
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+      if (a && window.umami) {
+        window.umami.track("affiliate-click", { href: a.href });
+      }
+    });
+  }
+</script>

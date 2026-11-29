@@ -1,0 +1,124 @@
+---
+// Rendered on each post page, after the share links.
+// - Link to the translation of this post
+// - Newsletter form (Buttondown)
+// - Comments (Giscus)
+import type { CollectionEntry } from "astro:content";
+import {
+  PUBLIC_BUTTONDOWN_USERNAME,
+  PUBLIC_GISCUS_REPO,
+  PUBLIC_GISCUS_REPO_ID,
+  PUBLIC_GISCUS_CATEGORY,
+  PUBLIC_GISCUS_CATEGORY_ID,
+} from "astro:env/client";
+import { getTranslations } from "@/utils/getTranslations";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+
+const { post } = Astro.props;
+const isPt = post.data.lang === "pt-br";
+
+const other = (await getTranslations(post.data.translationKey)).find(
+  v => v.lang !== post.data.lang
+);
+
+const text = isPt
+  ? {
+      readIn: "Read this post in English",
+      title: "Receba novos posts por email",
+      desc: "Sem spam. Cancele quando quiser.",
+      placeholder: "seu@email.com",
+      button: "Inscrever",
+    }
+  : {
+      readIn: "Leia este post em português",
+      title: "Get new posts by email",
+      desc: "No spam. Unsubscribe at any time.",
+      placeholder: "you@example.com",
+      button: "Subscribe",
+    };
+
+const giscusReady =
+  PUBLIC_GISCUS_REPO &&
+  PUBLIC_GISCUS_REPO_ID &&
+  PUBLIC_GISCUS_CATEGORY &&
+  PUBLIC_GISCUS_CATEGORY_ID;
+---
+
+{
+  other && (
+    <p class="my-6">
+      <a
+        href={other.url}
+        hreflang={other.lang === "pt-br" ? "pt-BR" : "en"}
+        class="hover:text-accent underline decoration-dashed underline-offset-4"
+        data-umami-event="translation-click"
+      >
+        {other.lang === "pt-br" ? "🇧🇷 " : "🇬🇧 "}
+        {text.readIn}
+      </a>
+    </p>
+  )
+}
+
+{
+  PUBLIC_BUTTONDOWN_USERNAME && (
+    <section class="border-border my-8 rounded-md border p-4">
+      <h2 class="text-lg font-semibold">{text.title}</h2>
+      <p class="text-muted-foreground mb-3 text-sm">{text.desc}</p>
+      <form
+        action={`https://buttondown.com/api/emails/embed-subscribe/${PUBLIC_BUTTONDOWN_USERNAME}`}
+        method="post"
+        target="_blank"
+        class="flex flex-col gap-2 sm:flex-row"
+        data-umami-event="newsletter-subscribe"
+      >
+        <label for="bd-email" class="sr-only">
+          Email
+        </label>
+        <input
+          id="bd-email"
+          type="email"
+          name="email"
+          required
+          placeholder={text.placeholder}
+          class="border-border flex-1 rounded border bg-transparent px-3 py-2"
+        />
+        <input type="hidden" name="tag" value={post.data.lang} />
+        <button
+          type="submit"
+          class="bg-accent text-background rounded px-4 py-2 font-medium"
+        >
+          {text.button}
+        </button>
+      </form>
+    </section>
+  )
+}
+
+{
+  giscusReady && (
+    <section class="my-8">
+      <script
+        is:inline
+        src="https://giscus.app/client.js"
+        data-repo={PUBLIC_GISCUS_REPO}
+        data-repo-id={PUBLIC_GISCUS_REPO_ID}
+        data-category={PUBLIC_GISCUS_CATEGORY}
+        data-category-id={PUBLIC_GISCUS_CATEGORY_ID}
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang={isPt ? "pt" : "en"}
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async
+      />
+    </section>
+  )
+}
