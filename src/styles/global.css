@@ -49,3 +49,16 @@
     animation: cursor-blink 1.1s step-end infinite;
   }
 }
+
+/* Neon terminal tags: green, then cyan */
+.tag-chip {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+li:nth-child(even) > .tag-chip {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+.tag-chip:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}

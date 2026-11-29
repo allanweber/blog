@@ -26,23 +26,24 @@ The full plan and roadmap is in [`docs/PLAN.md`](docs/PLAN.md).
 
 Each optional feature stays off until you set its environment variables.
 
-## Design: Midnight sage
+## Design: Neon terminal
 
-Dark only. Mostly gray, with one soft green accent.
+Dark only. Green prompt color, cyan as the second color.
 
-| Token                | Color     | Use                                |
-| -------------------- | --------- | ---------------------------------- |
-| `--background`       | `#0d0f0e` | Page                               |
-| `--card`             | `#141716` | Cards, code blocks, newsletter box |
-| `--foreground`       | `#e1e6e3` | Text                               |
-| `--muted-foreground` | `#87918c` | Dates, labels, descriptions        |
-| `--border`           | `#242927` | Borders                            |
-| `--accent`           | `#7fb08f` | Links, buttons, logo cursor        |
+| Token                | Color     | Use                                          |
+| -------------------- | --------- | -------------------------------------------- |
+| `--background`       | `#07090d` | Page                                         |
+| `--card`             | `#0e1319` | Cards, code blocks, newsletter box           |
+| `--foreground`       | `#d7e2ea` | Text                                         |
+| `--muted-foreground` | `#7d8b98` | Dates, labels, descriptions                  |
+| `--border`           | `#1b2530` | Borders                                      |
+| `--accent`           | `#39ff88` | Logo, links, main button, first tag          |
+| `--accent-2`         | `#22d3ee` | Top line, Join button, second tag, code keys |
+| `--code-value`       | `#fbbf24` | Code values                                  |
 
 - Colors: `src/styles/theme.css`
 - Code colors: `src/utils/shikiMidnightSage.ts`
-- Fonts: Inter for text, Google Sans Code for the logo, labels and code (both from npm)
-- Logo: `allan@weber:~$` with a blinking cursor (`src/components/Header.astro`)
+- Featured post card with code preview: `src/components/FeaturedPost.astro` (uses the first post with `featured: true`)
 - Home page hero: `src/pages/index.astro`
 
 ## Run locally

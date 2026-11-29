@@ -10,13 +10,13 @@ const text =
         title: "Receba novos posts por email",
         desc: "Sem spam. Cancele quando quiser.",
         placeholder: "seu@email.com",
-        button: "Inscrever",
+        button: "Entrar",
       }
     : {
         title: "Get new posts by email",
         desc: "No spam. Unsubscribe at any time.",
         placeholder: "you@example.com",
-        button: "Subscribe",
+        button: "Join",
       };
 ---
 
@@ -46,7 +46,7 @@ const text =
         <input type="hidden" name="tag" value={lang} />
         <button
           type="submit"
-          class="border-accent text-accent hover:bg-accent hover:text-accent-foreground rounded-md border px-4 py-2 text-sm font-medium transition-colors"
+          class="bg-accent-2 text-accent-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90"
         >
           {text.button}
         </button>

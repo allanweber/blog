@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { slugifyStr } from "@/utils/slugify";
+
+type Props = { post: CollectionEntry<"posts"> };
+const { post } = Astro.props;
+const { title, description, tags } = post.data;
+const body = post.body ?? "";
+
+// Read time at about 200 words per minute
+const minutes = Math.max(1, Math.round(body.split(/\s+/).length / 200));
+
+// First 4 lines of the first code block, for the preview
+const esc = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const match = body.match(/```[^\n]*\n([\s\S]*?)```/);
+const preview = (match?.[1] ?? "")
+  .split("\n")
+  .filter(l => l.trim() && !/^\s*(apiVersion|metadata)\b/.test(l))
+  .slice(0, 4)
+  .map(l => {
+    const m = l.match(/^(\s*-?\s*)([\w.-]+)(:)(.*)$/);
+    return m
+      ? `${esc(m[1])}<span class="text-(--code-key)">${esc(m[2])}</span>:<span class="text-(--code-value)">${esc(m[4])}</span>`
+      : esc(l);
+  })
+  .join("\n");
+---
+
+<article
+  class="bg-card border-border border-s-accent my-4 border border-s-[3px] p-5"
+>
+  <p class="text-accent-2 font-mono text-xs">featured, {minutes} min read</p>
+  <h3 class="mt-1 text-xl leading-snug font-semibold">
+    <a
+      href={getPostUrl(post.id, post.filePath, "en")}
+      class="hover:text-accent"
+    >
+      {title}
+    </a>
+  </h3>
+  <p class="text-muted-foreground mt-1">{description}</p>
+  {
+    preview && (
+      <pre
+        class="border-border bg-background mt-4 overflow-x-auto rounded-md border px-4 py-3 font-mono text-sm leading-relaxed whitespace-pre"
+        aria-hidden="true"
+        set:html={preview}
+      />
+    )
+  }
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {
+      tags.map(tag => (
+        <li>
+          <a
+            href={`/tags/${slugifyStr(tag)}/`}
+            class="tag-chip inline-block rounded-full border px-3 py-0.5 font-mono text-xs"
+          >
+            #{tag}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</article>
