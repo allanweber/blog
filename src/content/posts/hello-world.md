@@ -4,7 +4,7 @@ description: "What this blog is about: Java, Kubernetes, cloud-native architectu
 pubDatetime: 2026-11-29
 lang: en
 translationKey: hello-world
-featured: true
+featured: false
 tags: ["meta"]
 ---
 

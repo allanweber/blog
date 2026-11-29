@@ -3,7 +3,7 @@ title: "Kubernetes Network Policies That Actually Work"
 description: "A practical guide to Kubernetes network policies: default deny, allow rules per app, and how to test them."
 pubDatetime: 2026-11-28
 lang: en
-featured: true
+featured: false
 tags: ["kubernetes", "security"]
 draft: false
 ---
