@@ -26,6 +26,25 @@ The full plan and roadmap is in [`docs/PLAN.md`](docs/PLAN.md).
 
 Each optional feature stays off until you set its environment variables.
 
+## Design: Midnight sage
+
+Dark only. Mostly gray, with one soft green accent.
+
+| Token                | Color     | Use                                |
+| -------------------- | --------- | ---------------------------------- |
+| `--background`       | `#0d0f0e` | Page                               |
+| `--card`             | `#141716` | Cards, code blocks, newsletter box |
+| `--foreground`       | `#e1e6e3` | Text                               |
+| `--muted-foreground` | `#87918c` | Dates, labels, descriptions        |
+| `--border`           | `#242927` | Borders                            |
+| `--accent`           | `#7fb08f` | Links, buttons, logo cursor        |
+
+- Colors: `src/styles/theme.css`
+- Code colors: `src/utils/shikiMidnightSage.ts`
+- Fonts: Inter for text, Google Sans Code for the logo, labels and code (both from npm)
+- Logo: `allan@weber:~$` with a blinking cursor (`src/components/Header.astro`)
+- Home page hero: `src/pages/index.astro`
+
 ## Run locally
 
 ```bash
@@ -83,6 +102,7 @@ Create an application from this repository with the **Dockerfile** build type. S
 - [ ] Add your contact link to `src/content/pages/about.md`
 - [ ] Replace `public/favicon.svg` with your own icon
 - [ ] Optional: add `public/og.jpg` (1200×630) as the default share image
+- [ ] Delete the example post `src/content/posts/kubernetes-network-policies.md`, or set `draft: true`
 
 ## Known limits
 

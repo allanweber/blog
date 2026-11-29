@@ -37,3 +37,15 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* Blinking terminal cursor in the logo */
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-cursor {
+    animation: cursor-blink 1.1s step-end infinite;
+  }
+}

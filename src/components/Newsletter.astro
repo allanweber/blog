@@ -1,0 +1,56 @@
+---
+import { PUBLIC_BUTTONDOWN_USERNAME } from "astro:env/client";
+
+type Props = { lang?: "en" | "pt-br" };
+const { lang = "en" } = Astro.props;
+
+const text =
+  lang === "pt-br"
+    ? {
+        title: "Receba novos posts por email",
+        desc: "Sem spam. Cancele quando quiser.",
+        placeholder: "seu@email.com",
+        button: "Inscrever",
+      }
+    : {
+        title: "Get new posts by email",
+        desc: "No spam. Unsubscribe at any time.",
+        placeholder: "you@example.com",
+        button: "Subscribe",
+      };
+---
+
+{
+  PUBLIC_BUTTONDOWN_USERNAME && (
+    <section class="bg-card border-border my-8 rounded-lg border p-4">
+      <h2 class="text-lg font-semibold">{text.title}</h2>
+      <p class="text-muted-foreground mb-3 text-sm">{text.desc}</p>
+      <form
+        action={`https://buttondown.com/api/emails/embed-subscribe/${PUBLIC_BUTTONDOWN_USERNAME}`}
+        method="post"
+        target="_blank"
+        class="flex flex-col gap-2 sm:flex-row"
+        data-umami-event="newsletter-subscribe"
+      >
+        <label for={`bd-email-${lang}`} class="sr-only">
+          Email
+        </label>
+        <input
+          id={`bd-email-${lang}`}
+          type="email"
+          name="email"
+          required
+          placeholder={text.placeholder}
+          class="border-border bg-background flex-1 rounded-md border px-3 py-2 font-mono text-sm"
+        />
+        <input type="hidden" name="tag" value={lang} />
+        <button
+          type="submit"
+          class="border-accent text-accent hover:bg-accent hover:text-accent-foreground rounded-md border px-4 py-2 text-sm font-medium transition-colors"
+        >
+          {text.button}
+        </button>
+      </form>
+    </section>
+  )
+}

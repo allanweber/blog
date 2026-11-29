@@ -9,6 +9,7 @@ import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import Newsletter from "@/components/Newsletter.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -33,47 +34,46 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout my-1"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Mingalaba
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p>
-        AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro
-        blog theme. This theme follows best practices and provides accessibility
-        out of the box. Light and dark mode are supported by default. Moreover,
-        additional color schemes can also be configured.
+    <section id="hero" class="pt-10 pb-8">
+      <p class="text-muted-foreground font-mono text-sm">
+        // java · kubernetes · cloud-native
       </p>
-      <p class="mt-2">
-        Read the blog posts or check{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href="https://github.com/satnaing/astro-paper#readme"
+      <h1 class="mt-3 text-3xl leading-tight font-semibold sm:text-5xl">
+        Building on <span class="text-accent">Kubernetes</span>, one pod at a
+        time.
+      </h1>
+      <p class="text-muted-foreground mt-4 max-w-xl text-lg">
+        Notes from 18 years of Java and real platform work: Kubernetes,
+        cloud-native architecture and self-hosting.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={getRelativeLocaleUrl(locale, "posts")}
+          class="bg-accent text-accent-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90"
         >
-          README
-        </LinkButton>{" "}
-        for more info.
-      </p>
+          Read posts
+        </a>
+        <a
+          href="#newsletter"
+          class="border-border hover:border-accent hover:text-accent rounded-md border px-4 py-2 text-sm font-medium"
+        >
+          Subscribe
+        </a>
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="text-muted-foreground hover:text-accent ms-1"
+          aria-label="RSS Feed"
+          title="RSS Feed"
+        >
+          <IconRss width={20} height={20} class="stroke-current" />
+          <span class="sr-only">RSS Feed</span>
+        </a>
+      </div>
       {
         socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
+          <div class="text-muted-foreground mt-6 flex items-center gap-2 text-sm">
+            <span class="font-mono">{t.home.socialLinks}:</span>
             <Socials />
           </div>
         )
@@ -82,14 +82,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
     {
       featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">
+        <section id="featured" class:list={["pt-6 pb-2"]}>
+          <h2 class="text-muted-foreground font-mono text-sm tracking-wide uppercase">
             {t.home.featured}
           </h2>
           <ul>
@@ -103,8 +97,8 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
+        <section id="recent-posts" class="pt-6 pb-2">
+          <h2 class="text-muted-foreground font-mono text-sm tracking-wide uppercase">
             {t.home.recentPosts}
           </h2>
           <ul>
@@ -115,6 +109,10 @@ const homePath = getRelativeLocaleUrl(locale, "");
         </section>
       )
     }
+
+    <div id="newsletter">
+      <Newsletter />
+    </div>
 
     <div class="my-8 text-center">
       <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>

@@ -7,28 +7,22 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --color-card: var(--card);
+  --font-app: var(--font-inter);
+  --font-mono: var(--font-google-sans-code);
 }
 
-/* Light theme values */
+/* Midnight sage — dark only. Both selectors use the same values. */
 :root,
-[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
-}
-
-/* Dark theme values */
+[data-theme="light"],
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  color-scheme: dark;
+  --background: #0d0f0e;
+  --foreground: #e1e6e3;
+  --card: #141716;
+  --accent: #7fb08f;
+  --accent-foreground: #08120c;
+  --muted: #242927;
+  --muted-foreground: #87918c;
+  --border: #242927;
 }

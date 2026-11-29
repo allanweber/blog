@@ -20,7 +20,7 @@ export default defineAstroPaperConfig({
     perIndex: 5,
   },
   features: {
-    lightAndDarkMode: true,
+    lightAndDarkMode: false,
     dynamicOgImage: true,
     showArchives: true,
     showBackButton: true,
@@ -36,7 +36,6 @@ export default defineAstroPaperConfig({
   socials: [
     { name: "github", url: "https://github.com/allanweber" },
     { name: "linkedin", url: "https://www.linkedin.com/in/allanweber/" },
-    { name: "rss", url: "/rss.xml" },
   ],
   shareLinks: [
     { name: "linkedin", url: "https://www.linkedin.com/sharing/share-offsite/?url=" },

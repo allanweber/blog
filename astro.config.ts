@@ -21,6 +21,7 @@ import {
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
+import midnightSage from "./src/utils/shikiMidnightSage";
 
 export default defineConfig({
   site: config.site.url,
@@ -52,7 +53,7 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: midnightSage, dark: midnightSage },
       defaultColor: false,
       wrap: false,
       transformers: [
@@ -70,6 +71,48 @@ export default defineConfig({
   // download anything from Google Fonts. The .woff files are for the
   // share image generator (Satori cannot read .woff2).
   fonts: [
+    {
+      name: "Inter",
+      cssVariable: "--font-inter",
+      provider: fontProviders.local(),
+      fallbacks: ["sans-serif"],
+      options: {
+        variants: [
+          {
+            weight: 400,
+            style: "normal",
+            src: [
+              "./node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+              "./node_modules/@fontsource/inter/files/inter-latin-400-normal.woff",
+            ],
+          },
+          {
+            weight: 500,
+            style: "normal",
+            src: [
+              "./node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+              "./node_modules/@fontsource/inter/files/inter-latin-500-normal.woff",
+            ],
+          },
+          {
+            weight: 600,
+            style: "normal",
+            src: [
+              "./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+              "./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff",
+            ],
+          },
+          {
+            weight: 700,
+            style: "normal",
+            src: [
+              "./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+              "./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff",
+            ],
+          },
+        ],
+      },
+    },
     {
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
