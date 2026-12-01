@@ -15,7 +15,7 @@ I work as a contractor for EU clients. I can help with:
 
 <!-- TODO: add your contact link or booking link -->
 
-Contact: [LinkedIn](https://www.linkedin.com/in/allanweber/)
+Contact: [LinkedIn](https://www.linkedin.com/in/acassianoweber/)
 
 ## Support this blog
 

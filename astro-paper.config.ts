@@ -35,7 +35,7 @@ export default defineAstroPaperConfig({
   // TODO: check these URLs
   socials: [
     { name: "github", url: "https://github.com/allanweber" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/allanweber/" },
+    { name: "linkedin", url: "https://www.linkedin.com/in/acassianoweber/" },
   ],
   shareLinks: [
     { name: "linkedin", url: "https://www.linkedin.com/sharing/share-offsite/?url=" },

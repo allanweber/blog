@@ -5,7 +5,15 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # Format, lint, type check, build, and check the links in the built site.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -16,6 +24,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
       - run: pnpm run lint
       - run: pnpm run build
       - name: Check links
