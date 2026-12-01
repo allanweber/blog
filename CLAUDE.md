@@ -91,7 +91,6 @@ Do not propose these again:
 
 - [ ] Check GitHub and LinkedIn URLs in `astro-paper.config.ts`; change the "edit post" repo URL.
 - [ ] Add a contact link to `src/content/pages/about.md`.
-- [ ] Delete `src/content/posts/examples/` (example posts).
 - [ ] Replace `public/favicon.svg`.
 - [ ] Create the GitHub repo, push, connect Cloudflare Pages, add env vars.
 - [ ] Deploy Umami on Dokploy; set up Buttondown and Giscus; add Search Console.
