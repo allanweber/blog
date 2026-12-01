@@ -15,7 +15,7 @@ Goals: easy to write (Markdown in Git), good SEO and sharing, analytics, a newsl
 - Hosting: Cloudflare Pages (main). Dokploy Docker image (`Dockerfile` + `nginx.conf`) as backup.
 - Analytics: Umami, self-hosted on Dokploy at `stats.allanweber.dev`.
 - Newsletter: Buttondown (RSS-to-email). Comments: Giscus.
-- CI: `.github/workflows/ci.yml` (format check, lint, build, link check). `main` is protected: pull request and a passing `build` check are necessary.
+- CI: `.github/workflows/ci.yml` (format check, lint, build, link check). Dependabot monthly, one PR at a time. `main` is protected: pull request and a passing `build` check are necessary.
 
 ## Commands
 
@@ -36,7 +36,7 @@ Environment variables: see `.env.example`. Each optional feature (Umami, Buttond
 | Domain | `blog.allanweber.dev` (subdomain, not root) |
 | Languages | English default. pt-br optional per post. Same `translationKey` on a post and its translation links them (hreflang + "read in" link). |
 | Post URLs | English: `/posts/<slug>` (no language prefix). pt-br: `/posts/pt-br/<slug>`. Allan plans to post in English only. Do not add an `/en/` prefix or a language filter. |
-| No Dependabot | Allan removed it. Do not add Dependabot or Renovate again. Update dependencies by hand. |
+| Dependabot | Monthly. All updates in one pull request, and a maximum of one open pull request (`.github/dependabot.yml`). |
 | Fonts | Bundled from npm (`@fontsource/*`), not downloaded from Google Fonts at build time. Share-image generator (Satori) needs the `.woff` files. |
 | Design | **Neon terminal** (current, on `main`). Dark only. See below. |
 | No Google AdSense | Needs a cookie banner in the EU and slows pages. Use EthicalAds/Carbon, sponsors, affiliate links. |
