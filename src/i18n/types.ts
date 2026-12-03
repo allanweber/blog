@@ -10,6 +10,8 @@ export interface UIStrings {
   post: {
     publishedAt: string;
     updatedAt: string;
+    /** Reading time, for example "5 min read". Use {{minutes}}. */
+    minRead: string;
     sharePostIntro: string;
     sharePostOn: string;
     sharePostViaEmail: string;

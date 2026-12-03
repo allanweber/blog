@@ -2,14 +2,14 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { slugifyStr } from "@/utils/slugify";
+import { getReadingTime } from "@/utils/getReadingTime";
 
 type Props = { post: CollectionEntry<"posts"> };
 const { post } = Astro.props;
 const { title, description, tags } = post.data;
 const body = post.body ?? "";
 
-// Read time at about 200 words per minute
-const minutes = Math.max(1, Math.round(body.split(/\s+/).length / 200));
+const minutes = getReadingTime(body);
 
 // First 4 lines of the first code block, for the preview
 const esc = (t: string) =>

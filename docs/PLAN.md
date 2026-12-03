@@ -232,12 +232,16 @@ COPY --from=build /app/dist /usr/share/nginx/html
 
 ## Phase 7 — Content workflow
 
+The full steps for each post are in [content-workflow.md](content-workflow.md). This section is a summary.
+
 1. Write posts in Obsidian or VS Code. Use a template file for the frontmatter.
 2. Keep drafts with `draft: true` in the frontmatter. Drafts do not publish.
 3. Use a Git branch for each post. Open a pull request to see the preview URL.
 4. Merge to `main` to publish.
 5. After you publish:
    - Share on LinkedIn with your own comment, not only the link.
+   - Post a thread on X.
+   - Post a carousel on Instagram. Run `/format-instagram <slug> <text>`, then `pnpm slides <slug>`. Upload the PNG files from `docs/social/<slug>/instagram/`.
    - Post on Reddit or Hacker News if the topic fits.
    - Cross-post to dev.to or Medium. Set the **canonical URL** to your blog. This tells Google that your blog is the original source.
 

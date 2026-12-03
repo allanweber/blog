@@ -80,6 +80,9 @@ Do not propose these again:
 | Translation lookup | `src/utils/getTranslations.ts` |
 | Age helper (`5d`, `3w`) | `src/utils/getAge.ts` |
 | Post template | `templates/post.md` |
+| Content workflow (post, social, Instagram slides) | `docs/content-workflow.md` |
+| Social template | `templates/social.md` |
+| Instagram slide script (`pnpm slides <slug>`) | `scripts/slides.ts` |
 | Plan and roadmap | `docs/PLAN.md` |
 
 ## Branches
