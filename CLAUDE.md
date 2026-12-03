@@ -12,9 +12,9 @@ Goals: easy to write (Markdown in Git), good SEO and sharing, analytics, a newsl
 
 - Astro + AstroPaper theme (MIT, Sat Naing). Package manager: pnpm.
 - Content: Markdown. English posts in `src/content/posts/` (URL `/posts/<slug>`). Portuguese (pt-br) posts in `src/content/posts/pt-br/` (URL `/posts/pt-br/<slug>`).
-- Hosting: Cloudflare Pages (main). Dokploy Docker image (`Dockerfile` + `nginx.conf`) as backup.
+- Hosting: Cloudflare Workers with static assets (main). Config: `wrangler.jsonc`. Cloudflare calls Pages legacy, so do not use Pages. Dokploy Docker image (`Dockerfile` + `nginx.conf`) as backup.
 - Analytics: Umami, self-hosted on Dokploy at `stats.allanweber.dev`.
-- Newsletter: Buttondown (RSS-to-email). Comments: Giscus.
+- Newsletter: Buttondown (RSS-to-email). No comments: Allan removed Giscus. Do not add comments again without asking.
 - CI: `.github/workflows/ci.yml` (format check, lint, build, link check). Dependabot monthly, one PR at a time. `main` is protected: pull request and a passing `build` check are necessary.
 
 ## Commands
@@ -27,7 +27,7 @@ pnpm lint
 pnpm format
 ```
 
-Environment variables: see `.env.example`. Each optional feature (Umami, Buttondown, Giscus) stays off while its variables are empty.
+Environment variables: see `.env.example`. Each optional feature (Umami, Buttondown) stays off while its variables are empty.
 
 ## Key decisions (do not undo without asking)
 
@@ -76,7 +76,7 @@ Do not propose these again:
 | Site config (URL, author, socials, share links) | `astro-paper.config.ts` |
 | Content schema (`lang`, `translationKey`) | `src/content.config.ts` |
 | hreflang + Umami script | `src/custom/Head.astro` |
-| Translation link, newsletter, Giscus | `src/custom/PostEnd.astro` |
+| Translation link, newsletter | `src/custom/PostEnd.astro` |
 | Translation lookup | `src/utils/getTranslations.ts` |
 | Age helper (`5d`, `3w`) | `src/utils/getAge.ts` |
 | Post template | `templates/post.md` |
@@ -95,8 +95,8 @@ Do not propose these again:
 - [ ] Check GitHub and LinkedIn URLs in `astro-paper.config.ts`; change the "edit post" repo URL.
 - [ ] Add a contact link to `src/content/pages/about.md`.
 - [ ] Replace `public/favicon.svg`.
-- [ ] Create the GitHub repo, push, connect Cloudflare Pages, add env vars.
-- [ ] Deploy Umami on Dokploy; set up Buttondown and Giscus; add Search Console.
+- [ ] Create the GitHub repo, push, connect the Cloudflare Worker, add env vars.
+- [ ] Deploy Umami on Dokploy; set up Buttondown; add Search Console.
 
 ## Known limits
 

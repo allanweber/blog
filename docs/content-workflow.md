@@ -18,7 +18,7 @@ Do these steps for each post. You write all the text. The skills format the text
 9. **Review the social text.** Run `/linkedin-content review this post, do not rewrite it`. Then run `/social-content review this thread and carousel, do not rewrite them`.
 10. **Examine the slides.** Open the PNG files in `docs/social/<slug>/instagram/`. If a slide is not correct, change `instagram.md` and run `pnpm slides <slug>`.
 11. **Make the video (optional).** Run `/remotion-create` in `~/developer/blog-videos/<slug>`. Then run `/remotion-render` at 1080×1920.
-12. **Publish the post.** Set `draft: false` and `pubDatetime`. Run `pnpm build`. Push the branch and open a pull request. Examine the Cloudflare Pages preview. Merge the pull request.
+12. **Publish the post.** Set `draft: false` and `pubDatetime`. Run `pnpm build`. Push the branch and open a pull request. Examine the preview URL from Cloudflare. Merge the pull request.
 13. **Publish on social.** Post on LinkedIn, X, and Instagram, in this order. In each social file, set `status: published` and `published_at`.
 
 The share image, the newsletter email, and the deploy are automatic.

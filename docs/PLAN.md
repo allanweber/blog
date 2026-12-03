@@ -15,12 +15,11 @@
 | Theme | AstroPaper | Gives a ready blog with search, tags, dark mode and good SEO defaults |
 | Writing | Markdown files in Git | You write a `.md` file and push it to publish |
 | Languages | Astro i18n (internationalization) | English is the default. Brazilian Portuguese (pt-br) is optional per post |
-| Hosting | Cloudflare Pages | Free hosting on a global CDN (content delivery network). Deploys on each Git push |
+| Hosting | Cloudflare Workers (static assets) | Free hosting on a global CDN (content delivery network). Deploys on each Git push |
 | Analytics | Umami on Dokploy | Counts visitors without cookies. You own the data |
 | Search metrics | Google Search Console | Shows search clicks, ranking and indexing errors |
 | Speed metrics | Lighthouse | Measures page speed, accessibility and SEO score |
 | Sharing | Open Graph images | Each post gets a preview picture on LinkedIn, X and Slack |
-| Comments | Giscus | Stores comments in GitHub Discussions. No database is necessary |
 | Newsletter | Buttondown | Sends new posts by email from your RSS feed |
 | Income | EthicalAds, sponsors, affiliate links, own services | See Phase 9 |
 
@@ -162,15 +161,16 @@
 
 ## Phase 5 — Hosting and deploy
 
-1. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**.
+Cloudflare calls Pages legacy, so the site uses a Worker with static assets. `wrangler.jsonc` tells Wrangler to upload `dist/`.
+
+1. In Cloudflare, go to **Workers & Pages → Create application → Import a repository**.
 2. Select the GitHub repository.
 3. Set the build settings:
-   - Framework preset: Astro
-   - Build command: `npm run build`
-   - Output directory: `dist`
-4. Add your custom domain in the Pages project.
+   - Build command: `pnpm run build`
+   - Deploy command: `npx wrangler deploy`
+4. Add your custom domain under **Settings → Domains & Routes**.
 5. Turn on **Always Use HTTPS**.
-6. Make sure that each push to `main` deploys the site. Each pull request also gets a preview URL.
+6. Make sure that each push to `main` deploys the site. Turn on **Builds for non-production branches** to get a preview URL for each pull request.
 
 **Optional backup on Dokploy:** add a `Dockerfile` so you can move the site in a few minutes.
 ```dockerfile
@@ -271,16 +271,8 @@ The full steps for each post are in [content-workflow.md](content-workflow.md). 
 4. Track the subscribe click with Umami.
 5. Change to Listmonk on Dokploy later if you want full control.
 
-### Comments (Giscus)
-1. Make the GitHub repository public and turn on **Discussions**.
-2. Install the Giscus GitHub app.
-3. Generate the script at giscus.app.
-4. Add the Giscus component to the end of each post.
-5. Set the mapping to `pathname` so that each post has its own thread.
-
 - [ ] Subscribe form works
 - [ ] RSS-to-email works
-- [ ] Comments show on posts
 
 ---
 
