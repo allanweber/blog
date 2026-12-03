@@ -12,7 +12,7 @@ Goals: easy to write (Markdown in Git), good SEO and sharing, analytics, a newsl
 
 - Astro + AstroPaper theme (MIT, Sat Naing). Package manager: pnpm.
 - Content: Markdown. English posts in `src/content/posts/` (URL `/posts/<slug>`). Portuguese (pt-br) posts in `src/content/posts/pt-br/` (URL `/posts/pt-br/<slug>`).
-- Hosting: Cloudflare Pages (main). Dokploy Docker image (`Dockerfile` + `nginx.conf`) as backup.
+- Hosting: Cloudflare Workers with static assets (main). Config: `wrangler.jsonc`. Cloudflare calls Pages legacy, so do not use Pages. Dokploy Docker image (`Dockerfile` + `nginx.conf`) as backup.
 - Analytics: Umami, self-hosted on Dokploy at `stats.allanweber.dev`.
 - Newsletter: Buttondown (RSS-to-email). Comments: Giscus.
 - CI: `.github/workflows/ci.yml` (format check, lint, build, link check). Dependabot monthly, one PR at a time. `main` is protected: pull request and a passing `build` check are necessary.
@@ -95,7 +95,7 @@ Do not propose these again:
 - [ ] Check GitHub and LinkedIn URLs in `astro-paper.config.ts`; change the "edit post" repo URL.
 - [ ] Add a contact link to `src/content/pages/about.md`.
 - [ ] Replace `public/favicon.svg`.
-- [ ] Create the GitHub repo, push, connect Cloudflare Pages, add env vars.
+- [ ] Create the GitHub repo, push, connect the Cloudflare Worker, add env vars.
 - [ ] Deploy Umami on Dokploy; set up Buttondown and Giscus; add Search Console.
 
 ## Known limits

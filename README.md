@@ -53,13 +53,16 @@ Other commands:
 
 Affiliate links: add `rel="sponsored noopener"`. Umami then counts each click as `affiliate-click`.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-1. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select the repository `allanweber/blog`.
-3. Build command: `pnpm run build`. Output directory: `dist`.
-4. Add the variables from `.env.example` under **Settings → Variables and Secrets**.
-5. Add the custom domain `blog.allanweber.dev`.
+The site is a Worker with static assets only. `wrangler.jsonc` tells Wrangler to upload `dist/`. No code runs on the server.
+
+1. In Cloudflare, go to **Workers & Pages → Create application → Import a repository**.
+2. Select the repository `allanweber/blog`. The Worker name must be `blog`, the same as `name` in `wrangler.jsonc`.
+3. Build command: `pnpm run build`. Deploy command: `npx wrangler deploy`.
+4. Add the variables from `.env.example` under **Settings → Build → Variables and secrets**. Astro reads the `PUBLIC_*` values at build time, so they must be build variables.
+5. Turn on **Settings → Build → Builds for non-production branches** to get a preview URL for each pull request.
+6. Add the custom domain `blog.allanweber.dev` under **Settings → Domains & Routes**.
 
 ## Deploy to Dokploy (backup)
 
