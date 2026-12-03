@@ -2,14 +2,7 @@
 // Rendered on each post page, after the share links.
 // - Link to the translation of this post
 // - Newsletter form (Buttondown)
-// - Comments (Giscus)
 import type { CollectionEntry } from "astro:content";
-import {
-  PUBLIC_GISCUS_REPO,
-  PUBLIC_GISCUS_REPO_ID,
-  PUBLIC_GISCUS_CATEGORY,
-  PUBLIC_GISCUS_CATEGORY_ID,
-} from "astro:env/client";
 import { getTranslations } from "@/utils/getTranslations";
 import Newsletter from "@/components/Newsletter.astro";
 
@@ -27,12 +20,6 @@ const other = (await getTranslations(post.data.translationKey)).find(
 const text = {
   readIn: isPt ? "Read this post in English" : "Leia este post em português",
 };
-
-const giscusReady =
-  PUBLIC_GISCUS_REPO &&
-  PUBLIC_GISCUS_REPO_ID &&
-  PUBLIC_GISCUS_CATEGORY &&
-  PUBLIC_GISCUS_CATEGORY_ID;
 ---
 
 {
@@ -52,28 +39,3 @@ const giscusReady =
 }
 
 <Newsletter lang={post.data.lang} />
-
-{
-  giscusReady && (
-    <section class="my-8">
-      <script
-        is:inline
-        src="https://giscus.app/client.js"
-        data-repo={PUBLIC_GISCUS_REPO}
-        data-repo-id={PUBLIC_GISCUS_REPO_ID}
-        data-category={PUBLIC_GISCUS_CATEGORY}
-        data-category-id={PUBLIC_GISCUS_CATEGORY_ID}
-        data-mapping="pathname"
-        data-strict="1"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="preferred_color_scheme"
-        data-lang={isPt ? "pt" : "en"}
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async
-      />
-    </section>
-  )
-}

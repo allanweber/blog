@@ -20,7 +20,6 @@
 | Search metrics | Google Search Console | Shows search clicks, ranking and indexing errors |
 | Speed metrics | Lighthouse | Measures page speed, accessibility and SEO score |
 | Sharing | Open Graph images | Each post gets a preview picture on LinkedIn, X and Slack |
-| Comments | Giscus | Stores comments in GitHub Discussions. No database is necessary |
 | Newsletter | Buttondown | Sends new posts by email from your RSS feed |
 | Income | EthicalAds, sponsors, affiliate links, own services | See Phase 9 |
 
@@ -272,16 +271,8 @@ The full steps for each post are in [content-workflow.md](content-workflow.md). 
 4. Track the subscribe click with Umami.
 5. Change to Listmonk on Dokploy later if you want full control.
 
-### Comments (Giscus)
-1. Make the GitHub repository public and turn on **Discussions**.
-2. Install the Giscus GitHub app.
-3. Generate the script at giscus.app.
-4. Add the Giscus component to the end of each post.
-5. Set the mapping to `pathname` so that each post has its own thread.
-
 - [ ] Subscribe form works
 - [ ] RSS-to-email works
-- [ ] Comments show on posts
 
 ---
 
