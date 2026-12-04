@@ -62,6 +62,6 @@ https://blog.allanweber.dev/posts/service-catalog-drift-auto-discovery
 
 #PlatformEngineering #Kubernetes #OpenTelemetry #DeveloperExperience
 
-**Image (optional):** the "declared vs observed" drift table from the blog post.
+**Image:** `linkedin.png` (1200x1500, 4:5). It shows the "declared vs observed" drift table.
 
 **Best time to post:** Tuesday to Thursday, 7:30–8:30 or 12:00–13:00, in the time zone of most of the audience. Do not edit the post after you publish it. Reply to each comment in the first 1–2 hours.
