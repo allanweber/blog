@@ -149,7 +149,7 @@
 
 1. Make sure that AstroPaper generates Open Graph images automatically (it uses Satori). Open Graph images are the preview pictures that social networks show.
 2. Make sure that each page has these meta tags: `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card`.
-3. Add share links at the end of each post: LinkedIn, X, Bluesky, Reddit, Hacker News, copy link. Use plain links, not third-party scripts.
+3. Add share links at the end of each post: LinkedIn, X, Bluesky, Hacker News, copy link. Use plain links, not third-party scripts.
 4. Test the previews:
    - LinkedIn Post Inspector
    - opengraph.xyz
@@ -242,7 +242,7 @@ The full steps for each post are in [content-workflow.md](content-workflow.md). 
    - Share on LinkedIn with your own comment, not only the link.
    - Post a thread on X.
    - Post a carousel on Instagram. Run `/format-instagram <slug> <text>`, then `pnpm slides <slug>`. Upload the PNG files from `docs/social/<slug>/instagram/`.
-   - Post on Reddit or Hacker News if the topic fits.
+   - Post on Hacker News if the topic fits.
    - Cross-post to dev.to or Medium. Set the **canonical URL** to your blog. This tells Google that your blog is the original source.
 
 ### Post checklist

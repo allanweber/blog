@@ -15,7 +15,7 @@ Do these steps for each post. You write all the text. The skills format the text
    - `/format-social x <slug> <text>`
    - `/format-social linkedin <slug> <text>`
    - `/format-instagram <slug> <text>`. This skill also makes the slides.
-9. **Review the social text.** Run `/linkedin-content review this post, do not rewrite it`. Then run `/social-content review this thread and carousel, do not rewrite them`.
+9. **Review the social text.** Run `/linkedin-content review this post, do not rewrite it`. Then run `/social-content review this thread and the carousel, do not rewrite them`.
 10. **Examine the slides.** Open the PNG files in `docs/social/<slug>/instagram/`. If a slide is not correct, change `instagram.md` and run `pnpm slides <slug>`.
 11. **Make the video (optional).** Run `/remotion-create` in `~/developer/blog-videos/<slug>`. Then run `/remotion-render` at 1080×1920.
 12. **Publish the post.** Set `draft: false` and `pubDatetime`. Run `pnpm build`. Push the branch and open a pull request. Examine the preview URL from Cloudflare. Merge the pull request.
@@ -58,7 +58,7 @@ Use the same slug for all files. The blog post is the source of truth. If you ch
 
 ### Skills
 
-The skills are in `.claude/skills/` in this repository. The `research` skill is in `~/.claude/skills/`.
+The skills are in `.claude/skills/` in this repository. The `research` skill and the `remotion-*` skills are in `~/.claude/skills/`.
 
 | Skill | Use it for | Edits files? | Note |
 |---|---|---|---|

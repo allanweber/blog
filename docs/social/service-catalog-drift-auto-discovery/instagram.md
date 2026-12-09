@@ -2,7 +2,7 @@
 title: "Service Catalog Drift: Why Your Catalog Is Lying to You"
 post: "/posts/service-catalog-drift-auto-discovery"
 channel: instagram
-status: draft # planned | draft | published
+status: published # planned | draft | published
 # published_at: 2026-01-01
 ---
 

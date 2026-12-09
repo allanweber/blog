@@ -41,7 +41,6 @@ export default defineAstroPaperConfig({
     { name: "linkedin", url: "https://www.linkedin.com/sharing/share-offsite/?url=" },
     { name: "x", url: "https://x.com/intent/post?url=" },
     { name: "bluesky", url: "https://bsky.app/intent/compose?text=" },
-    { name: "reddit", url: "https://www.reddit.com/submit?url=" },
     { name: "hackernews", url: "https://news.ycombinator.com/submitlink?u=" },
     { name: "mail", url: "mailto:?subject=See%20this%20post&body=" },
   ],

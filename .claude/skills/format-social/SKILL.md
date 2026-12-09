@@ -46,7 +46,7 @@ For Instagram, use the `format-instagram` skill. It extends these steps with the
       ```
    2. Put Allan's text into the structure of the channel section in `templates/social.md`. Delete the template comments.
    3. If a part of the structure has no text from Allan (for example, the LinkedIn question for comments), leave the label empty and list it in the report.
-5. **Measure.** Count the characters of each X post and the words of the LinkedIn post. Compare each count with the limits in the table.
+5. **Measure.** Count the characters of each X post. Count the words of the LinkedIn post. Compare each count with the limits in the table.
 6. **Check the facts.** Each fact, number, or version in the social text must also be in `src/content/posts/<slug>.md`. List each difference in the report.
 7. **Format.** Run `pnpm exec prettier --write <file>`.
 8. **Report** in the format below.
