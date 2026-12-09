@@ -9,16 +9,16 @@ The full plan and roadmap is in [`docs/PLAN.md`](docs/PLAN.md).
 
 Dark only. Green prompt color, cyan as the second color.
 
-| Token                | Color     | Use                                          |
-| -------------------- | --------- | -------------------------------------------- |
-| `--background`       | `#07090d` | Page                                         |
-| `--card`             | `#0e1319` | Cards, code blocks, newsletter box           |
-| `--foreground`       | `#d7e2ea` | Text                                         |
-| `--muted-foreground` | `#7d8b98` | Dates, labels, descriptions                  |
-| `--border`           | `#1b2530` | Borders                                      |
-| `--accent`           | `#39ff88` | Logo, links, main button, first tag          |
-| `--accent-2`         | `#22d3ee` | Top line, Join button, second tag, code keys |
-| `--code-value`       | `#fbbf24` | Code values                                  |
+| Token                | Color     | Use                                 |
+| -------------------- | --------- | ----------------------------------- |
+| `--background`       | `#07090d` | Page                                |
+| `--card`             | `#0e1319` | Cards, code blocks                  |
+| `--foreground`       | `#d7e2ea` | Text                                |
+| `--muted-foreground` | `#7d8b98` | Dates, labels, descriptions         |
+| `--border`           | `#1b2530` | Borders                             |
+| `--accent`           | `#39ff88` | Logo, links, main button, first tag |
+| `--accent-2`         | `#22d3ee` | Top line, second tag, code keys     |
+| `--code-value`       | `#fbbf24` | Code values                         |
 
 - Colors: `src/styles/theme.css`
 - Code colors: `src/utils/shikiMidnightSage.ts`
@@ -76,10 +76,9 @@ Each optional feature stays off until you set its environment variables. Add the
 | --------------------------------- | --------------------------------------------------------------- |
 | `PUBLIC_UMAMI_SRC`                | `https://stats.allanweber.dev/script.js`                        |
 | `PUBLIC_UMAMI_WEBSITE_ID`         | The Website ID from Umami. See [Umami](#umami).                 |
-| `PUBLIC_BUTTONDOWN_USERNAME`      | The username from Buttondown. See [Buttondown](#buttondown).    |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Leave it empty. Use DNS. See [Search Console](#search-console). |
 
-The names of some buttons in Dokploy, Cloudflare, and Buttondown can change.
+The names of some buttons in Dokploy and Cloudflare can change.
 
 ### Umami
 
@@ -131,24 +130,11 @@ Get the Website ID:
 4. Set the name to `blog` and the domain to `blog.allanweber.dev`, then click **Save**.
 5. Click **Edit** on the website. Copy the **Website ID** (a UUID) to `PUBLIC_UMAMI_WEBSITE_ID`.
 
-### Buttondown
-
-Get the username:
-
-1. Make an account at https://buttondown.com. The free plan is enough for the start.
-2. When you sign up, type a short newsletter username, for example `allanweber`. The newsletter URL is `buttondown.com/<username>`.
-3. If you already have an account, find the username in **Settings** or in the newsletter URL.
-4. Copy the username to `PUBLIC_BUTTONDOWN_USERNAME`.
-
-Turn on RSS-to-email:
-
-1. In Buttondown, find the RSS feature in the automations part of the settings.
-2. Add the feed `https://blog.allanweber.dev/rss.xml`.
-3. Select if Buttondown sends each new post immediately or saves it as a draft. A draft is safer at the start.
-
 ### Search Console
 
-Do not use `PUBLIC_GOOGLE_SITE_VERIFICATION`. Verify the domain with DNS:
+Do not use `PUBLIC_GOOGLE_SITE_VERIFICATION`. Verify the domain with DNS.
+
+If the `allanweber.dev` domain property is already in Search Console and verified, skip steps 1–5. Go directly to step 6.
 
 1. Open https://search.google.com/search-console and click **Add property**.
 2. Select **Domain** and type `allanweber.dev`. A domain property includes `blog.` and all other subdomains.

@@ -222,12 +222,6 @@ export default defineConfig({
         context: "client",
         optional: true,
       }),
-      // Buttondown newsletter
-      PUBLIC_BUTTONDOWN_USERNAME: envField.string({
-        access: "public",
-        context: "client",
-        optional: true,
-      }),
     },
   },
   experimental: {

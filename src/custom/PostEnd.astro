@@ -1,10 +1,8 @@
 ---
 // Rendered on each post page, after the share links.
 // - Link to the translation of this post
-// - Newsletter form (Buttondown)
 import type { CollectionEntry } from "astro:content";
 import { getTranslations } from "@/utils/getTranslations";
-import Newsletter from "@/components/Newsletter.astro";
 
 type Props = {
   post: CollectionEntry<"posts">;
@@ -37,5 +35,3 @@ const text = {
     </p>
   )
 }
-
-<Newsletter lang={post.data.lang} />

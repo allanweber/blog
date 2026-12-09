@@ -10,7 +10,6 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import FeaturedPost from "@/components/FeaturedPost.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import Newsletter from "@/components/Newsletter.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -53,12 +52,6 @@ const homePath = getRelativeLocaleUrl(locale, "");
           class="bg-accent text-accent-foreground rounded-md px-4 py-2 text-sm font-medium hover:opacity-90"
         >
           Read posts
-        </a>
-        <a
-          href="#newsletter"
-          class="border-border hover:border-accent hover:text-accent rounded-md border px-4 py-2 text-sm font-medium"
-        >
-          Subscribe
         </a>
         <a
           target="_blank"
@@ -113,10 +106,6 @@ const homePath = getRelativeLocaleUrl(locale, "");
         </section>
       )
     }
-
-    <div id="newsletter">
-      <Newsletter />
-    </div>
 
     <div class="my-8 text-center">
       <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>

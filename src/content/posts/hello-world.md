@@ -54,4 +54,4 @@ The first post about Cartogra is [Service Catalog Drift: Why Your Catalog Is Lyi
 
 ## How to follow
 
-Subscribe to the newsletter at the end of this page, or use the [RSS feed](/rss.xml).
+Use the [RSS feed](/rss.xml).

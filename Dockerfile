@@ -10,7 +10,6 @@ COPY . .
 # Build-time variables (PUBLIC_* values are put into the HTML at build time)
 ARG PUBLIC_UMAMI_SRC
 ARG PUBLIC_UMAMI_WEBSITE_ID
-ARG PUBLIC_BUTTONDOWN_USERNAME
 RUN pnpm run build
 
 FROM nginx:mainline-alpine-slim AS runtime

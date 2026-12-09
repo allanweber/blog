@@ -6,7 +6,7 @@ Context for Claude Code. Read this first, then `README.md` and `docs/PLAN.md`.
 
 Allan Weber's technical blog at `https://blog.allanweber.dev`.
 Topics: Java, Kubernetes (CKA/CKS path), cloud-native architecture, self-hosting (Dokploy + Cloudflare tunnels).
-Goals: easy to write (Markdown in Git), good SEO and sharing, analytics, a newsletter, and income later.
+Goals: easy to write (Markdown in Git), good SEO and sharing, analytics, and income later.
 
 ## Stack
 
@@ -14,7 +14,7 @@ Goals: easy to write (Markdown in Git), good SEO and sharing, analytics, a newsl
 - Content: Markdown. English posts in `src/content/posts/` (URL `/posts/<slug>`). Portuguese (pt-br) posts in `src/content/posts/pt-br/` (URL `/posts/pt-br/<slug>`).
 - Hosting: Cloudflare Workers with static assets (main). Config: `wrangler.jsonc`. Cloudflare calls Pages legacy, so do not use Pages. Dokploy Docker image (`Dockerfile` + `nginx.conf`) as backup.
 - Analytics: Umami, self-hosted on Dokploy at `stats.allanweber.dev`.
-- Newsletter: Buttondown (RSS-to-email). No comments: Allan removed Giscus. Do not add comments again without asking.
+- No newsletter: Allan removed the Buttondown form. No comments: Allan removed Giscus. Do not add a newsletter or comments again without asking. Readers can follow the RSS feed (`/rss.xml`).
 - CI: `.github/workflows/ci.yml` (format check, lint, build, link check). Dependabot monthly, one PR at a time. `main` is protected: pull request and a passing `build` check are necessary.
 
 ## Commands
@@ -27,7 +27,7 @@ pnpm lint
 pnpm format
 ```
 
-Environment variables: see `.env.example`. Each optional feature (Umami, Buttondown) stays off while its variables are empty.
+Environment variables: see `.env.example`. The optional feature (Umami) stays off while its variables are empty.
 
 ## Key decisions (do not undo without asking)
 
@@ -49,15 +49,15 @@ Approved by Allan after many rounds. Colors in `src/styles/theme.css`:
 | Token | Color | Use |
 |---|---|---|
 | `--background` | `#07090d` | Page |
-| `--card` | `#0e1319` | Cards, code blocks, newsletter box |
+| `--card` | `#0e1319` | Cards, code blocks |
 | `--foreground` | `#d7e2ea` | Text |
 | `--muted-foreground` | `#7d8b98` | Dates, labels |
 | `--border` | `#1b2530` | Borders |
 | `--accent` | `#39ff88` | Logo, links, main button, first tag |
-| `--accent-2` | `#22d3ee` | Top line, Join button, second tag, code keys |
+| `--accent-2` | `#22d3ee` | Top line, second tag, code keys |
 | `--code-value` | `#fbbf24` | Code values |
 
-Parts: green `allan@weber:~$` logo with a blinking cursor (`src/components/Header.astro`), hero with a cyan `// java · kubernetes · cloud-native` line (`src/pages/index.astro`), featured post card with a code preview from the post's first code block (`src/components/FeaturedPost.astro`), green and cyan tag chips, newsletter box with a cyan Join button (`src/components/Newsletter.astro`). Code colors: `src/utils/shikiMidnightSage.ts` (the name is old; the colors are Neon).
+Parts: green `allan@weber:~$` logo with a blinking cursor (`src/components/Header.astro`), hero with a cyan `// java · kubernetes · cloud-native` line (`src/pages/index.astro`), featured post card with a code preview from the post's first code block (`src/components/FeaturedPost.astro`), green and cyan tag chips. Code colors: `src/utils/shikiMidnightSage.ts` (the name is old; the colors are Neon).
 
 ### Design history (what Allan rejected)
 
@@ -76,7 +76,7 @@ Do not propose these again:
 | Site config (URL, author, socials, share links) | `astro-paper.config.ts` |
 | Content schema (`lang`, `translationKey`) | `src/content.config.ts` |
 | hreflang + Umami script | `src/custom/Head.astro` |
-| Translation link, newsletter | `src/custom/PostEnd.astro` |
+| Translation link | `src/custom/PostEnd.astro` |
 | Translation lookup | `src/utils/getTranslations.ts` |
 | Age helper (`5d`, `3w`) | `src/utils/getAge.ts` |
 | Post template | `templates/post.md` |
@@ -96,7 +96,7 @@ Do not propose these again:
 - [ ] Add a contact link to `src/content/pages/about.md`.
 - [ ] Replace `public/favicon.svg`.
 - [ ] Create the GitHub repo, push, connect the Cloudflare Worker, add env vars.
-- [ ] Deploy Umami on Dokploy; set up Buttondown; add Search Console.
+- [ ] Deploy Umami on Dokploy; add Search Console.
 
 ## Known limits
 

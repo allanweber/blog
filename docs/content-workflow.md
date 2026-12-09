@@ -21,7 +21,7 @@ Do these steps for each post. You write all the text. The skills format the text
 12. **Publish the post.** Set `draft: false` and `pubDatetime`. Run `pnpm build`. Push the branch and open a pull request. Examine the preview URL from Cloudflare. Merge the pull request.
 13. **Publish on social.** Post on LinkedIn, X, and Instagram, in this order. In each social file, set `status: published` and `published_at`.
 
-The share image, the newsletter email, and the deploy are automatic.
+The share image and the deploy are automatic.
 
 ## Reference
 
@@ -52,7 +52,6 @@ Use the same slug for all files. The blog post is the source of truth. If you ch
 | LinkedIn | Text post | 150–300 words | Put the link in the first comment, not in the post. |
 | X | Thread | 4–8 posts | Post 1 is the hook. The last post has the link. |
 | Instagram | Carousel and caption | 5–8 slides, 150–200 words | Upload the PNG files in number order. Paste the caption from `instagram.md`. |
-| Newsletter | Buttondown email | Automatic | Buttondown sends the post from the RSS feed. |
 | Short video | Vertical video | 30–90 seconds | Use the Neon terminal colors from `src/styles/theme.css`. |
 | dev.to, Medium | Cross-post | Same as the blog | Set `canonicalURL` to the blog post. |
 
@@ -71,10 +70,9 @@ The skills are in `.claude/skills/` in this repository. The `research` skill and
 | `format-instagram` | Put your carousel text into `instagram.md` and make the slides | Yes, `instagram.md` and the PNG files | Extends `format-social`. |
 | `linkedin-content` | Review the hook and the format of a LinkedIn post | It can write | Ask for a review only. |
 | `social-content` | Review X threads and Instagram carousels | It can write | Ask for a review only. Do not let it post. Publish each social post yourself. |
-| `newsletter` | Subject lines, the intro, newsletter growth | It can write | Ask for a review only. |
 | `remotion-*` (14 skills) | Make the short video from code | Yes, in a Remotion project | Use a folder outside this repository. |
 
-Sources: `blog-factcheck` from [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog/tree/main/skills/blog-factcheck), `unslop-seo` from [Illyism/seo-skills](https://github.com/Illyism/seo-skills/tree/main/content/unslop-seo), `copy-editing`, `linkedin-content`, `social-content`, and `newsletter` from [OpenClaudia/openclaudia-skills](https://github.com/OpenClaudia/openclaudia-skills), `remotion-*` from [remotion-dev/skills](https://github.com/remotion-dev/skills).
+Sources: `blog-factcheck` from [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog/tree/main/skills/blog-factcheck), `unslop-seo` from [Illyism/seo-skills](https://github.com/Illyism/seo-skills/tree/main/content/unslop-seo), `copy-editing`, `linkedin-content`, and `social-content` from [OpenClaudia/openclaudia-skills](https://github.com/OpenClaudia/openclaudia-skills), `remotion-*` from [remotion-dev/skills](https://github.com/remotion-dev/skills).
 
 ### Instagram slides
 

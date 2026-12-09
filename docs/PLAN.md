@@ -1,9 +1,9 @@
 # Tech Blog — Plan and Roadmap
 
 **Owner:** Allan
-**Status:** The starter repository already contains the code for Phases 1–4 and 8 and the Umami script for Phase 6. You must still create the accounts, set the environment variables and deploy.
+**Status:** The starter repository already contains the code for Phases 1–4 and the Umami script for Phase 6. You must still create the accounts, set the environment variables and deploy.
 
-**Goal:** A fast technical blog that is easy to write, maintain and publish. It must support SEO, sharing, analytics, a newsletter and income.
+**Goal:** A fast technical blog that is easy to write, maintain and publish. It must support SEO, sharing, analytics and income.
 
 ---
 
@@ -20,7 +20,6 @@
 | Search metrics | Google Search Console | Shows search clicks, ranking and indexing errors |
 | Speed metrics | Lighthouse | Measures page speed, accessibility and SEO score |
 | Sharing | Open Graph images | Each post gets a preview picture on LinkedIn, X and Slack |
-| Newsletter | Buttondown | Sends new posts by email from your RSS feed |
 | Income | EthicalAds, sponsors, affiliate links, own services | See Phase 9 |
 
 ---
@@ -37,7 +36,7 @@
 | 5 | Hosting and deploy | 1 hour | Blog is live on your domain |
 | 6 | Analytics and metrics | 2 hours | Visitor and search data is available |
 | 7 | Content workflow | 1 hour | Writing and publishing routine is set |
-| 8 | Newsletter and comments | 1 hour | Readers can subscribe and comment |
+| 8 | Removed | — | Allan removed the newsletter and the comments |
 | 9 | Income | Ongoing | Ads, sponsors, affiliate links, services page |
 | 10 | Maintenance | 30 min per month | Site stays fast and up to date |
 
@@ -51,7 +50,6 @@
 
 - [x] Blog address: `blog.allanweber.dev`.
 - [ ] Make sure that you have a GitHub account and a Cloudflare account (the domain is already on Cloudflare).
-- [ ] Create a Buttondown account.
 - [ ] Write a short author bio in English and in pt-br.
 - [ ] Prepare a profile photo and a logo (SVG or PNG).
 
@@ -99,7 +97,6 @@
    - It adds a "Read in English" / "Leia em português" link at the end of the post.
    - It sets the correct `<html lang>` value and the `inLanguage` field in the structured data.
 4. A translation is optional. A post without `translationKey` is a normal post.
-5. The newsletter form and the comments use the language of the post.
 
 **Limits:** The menu and the page labels are in English only. Posts of both languages show in the same lists. Tag Portuguese posts with `pt-br` so readers can filter them.
 
@@ -199,7 +196,7 @@ COPY --from=build /app/dist /usr/share/nginx/html
    <script defer src="https://stats.allanweber.dev/script.js"
            data-website-id="YOUR-ID"></script>
    ```
-5. Track events: newsletter subscribe, share link clicks, affiliate link clicks. Use `data-umami-event="name"` on the element.
+5. Track events: share link clicks, affiliate link clicks. Use `data-umami-event="name"` on the element.
 
 ### Google Search Console (search data)
 1. Add the domain property. Verify it with a DNS record in Cloudflare.
@@ -225,7 +222,6 @@ COPY --from=build /app/dist /usr/share/nginx/html
 | Top posts | Umami | Shows the topics readers like |
 | Referrers (traffic sources) | Umami | Shows where readers come from |
 | Search clicks and position | Search Console | Shows SEO results |
-| Newsletter subscribers | Buttondown | Shows loyal readers |
 | Affiliate clicks | Umami events | Shows income potential |
 
 ---
@@ -262,17 +258,9 @@ The full steps for each post are in [content-workflow.md](content-workflow.md). 
 
 ---
 
-## Phase 8 — Newsletter and comments
+## Phase 8 — Removed
 
-### Newsletter (Buttondown)
-1. Connect the RSS feed in Buttondown (**RSS-to-email**). Each new post goes out automatically.
-2. Add a subscribe form at the end of each post and on the home page.
-3. Add a "Newsletter" page with past issues.
-4. Track the subscribe click with Umami.
-5. Change to Listmonk on Dokploy later if you want full control.
-
-- [ ] Subscribe form works
-- [ ] RSS-to-email works
+Allan removed the newsletter (Buttondown) and the comments (Giscus). Readers can follow the RSS feed.
 
 ---
 
@@ -286,7 +274,6 @@ Start this phase when you have regular traffic (about 1,000 visits per month).
 | Affiliate links | Now | Courses, books, tools you use. Mark the links as affiliate links |
 | GitHub Sponsors / Ko-fi | Now | Easy to add. Usually small income |
 | EthicalAds or Carbon Ads | About 10,000 page views per month | Ads for developers. No tracking cookies |
-| Newsletter sponsors | About 1,000 subscribers | One sponsor line in each email |
 | Paid content | Later | Guides, templates, workshops |
 
 **Rules:**

@@ -1,7 +1,7 @@
 ---
 title: ""
 post: "/posts/<slug>"
-channels: [blog, linkedin, x, instagram, newsletter, video] # remove the channels that you do not use
+channels: [blog, linkedin, x, instagram, video] # remove the channels that you do not use
 status: planned # planned | draft | published
 # published_at: 2026-01-01
 ---
@@ -61,16 +61,6 @@ Text:
 Visual:
 
 **Caption (150–200 words, 3–5 hashtags at the end):**
-
----
-
-## Newsletter (optional)
-
-Buttondown sends the post from the RSS feed. Write this section only if you want a custom subject or a short intro.
-
-**Subject (30–50 characters):**
-
-**Intro (2–3 sentences):**
 
 ---
 
