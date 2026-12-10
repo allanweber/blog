@@ -32,7 +32,7 @@ Use the same slug for all files. The blog post is the source of truth. If you ch
 | File | Content | Made by |
 |---|---|---|
 | `src/content/posts/<slug>.md` | The blog post | `/format-post` (template: `templates/post.md`) |
-| `docs/social/<slug>/x.md`, `linkedin.md` | The X thread, the LinkedIn post | `/format-social` (template: `templates/social.md`) |
+| `docs/social/<slug>/x.md`, `linkedin.md`, `linkedin.png` | The X thread, the LinkedIn post and its image | `/format-social` (template: `templates/social.md`) |
 | `docs/social/<slug>/instagram.md` | The carousel text and the caption | `/format-instagram` |
 | `docs/social/<slug>/instagram/01.png`, ... | The slides. Do not edit or commit them. | `pnpm slides <slug>` |
 
@@ -66,7 +66,7 @@ The skills are in `.claude/skills/` in this repository. The `research` skill and
 | `blog-factcheck` | Check that each cited source says what the post says | No | It cannot prove that a source is correct. Check versions and commands yourself. |
 | `copy-editing` | Line-by-line "before" and "after" suggestions | No | |
 | `unslop-seo` | Find filler, vague claims, and weak headings | Yes, unless you say "report only" | If it edits the file, examine `git diff`. |
-| `format-social` | Put your X or LinkedIn text into `docs/social/<slug>/<channel>.md` | Yes, one social file | Keeps your sentences and counts the limits. |
+| `format-social` | Put your X or LinkedIn text into `docs/social/<slug>/<channel>.md`. For LinkedIn, it also makes `linkedin.png` | Yes, one social file | Keeps your sentences and counts the limits. |
 | `format-instagram` | Put your carousel text into `instagram.md` and make the slides | Yes, `instagram.md` and the PNG files | Extends `format-social`. |
 | `linkedin-content` | Review the hook and the format of a LinkedIn post | It can write | Ask for a review only. |
 | `social-content` | Review X threads and Instagram carousels | It can write | Ask for a review only. Do not let it post. Publish each social post yourself. |

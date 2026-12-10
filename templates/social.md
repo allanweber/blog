@@ -18,6 +18,8 @@ Body.
 
 **First comment:** https://blog.allanweber.dev/posts/<slug>
 
+**Image:** `linkedin.png` (1200x1500, 4:5). It shows ...
+
 ---
 
 ## X thread (4–8 posts)
