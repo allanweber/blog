@@ -2,7 +2,7 @@
 title: "Architecture Decision Records: Document the Decisions"
 post: "/posts/architecture-decision-records-adr"
 channel: x
-status: draft # planned | draft | published
+status: published # planned | draft | published
 # published_at: 2026-01-01
 ---
 
