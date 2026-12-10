@@ -36,6 +36,8 @@ export default defineAstroPaperConfig({
   socials: [
     { name: "github", url: "https://github.com/allanweber" },
     { name: "linkedin", url: "https://www.linkedin.com/in/acassianoweber/" },
+    { name: "instagram", url: "https://www.instagram.com/allanweberdev/" },
+    { name: "x", url: "https://x.com/acassianoweber" },
   ],
   shareLinks: [
     { name: "linkedin", url: "https://www.linkedin.com/sharing/share-offsite/?url=" },
